@@ -1,4 +1,7 @@
 import React from 'react';
+import { QRCodeSVG } from 'qrcode.react';
+
+const RESUME_URL = 'https://rohan-200.github.io/brishti-resume/';
 
 const resume = {
   name: 'Brishti Dutta',
@@ -141,8 +144,20 @@ export default function App() {
           <h2>Declaration</h2>
           <p>{resume.declaration}</p>
           <div className="sign-off">
-            <div>
-              <p>Place: Uluberia, Howrah</p>
+            <div className="qr-block">
+              <QRCodeSVG
+                value={RESUME_URL}
+                size={68}
+                level="M"
+                marginSize={2}
+                fgColor="#1e3a5f"
+                bgColor="#ffffff"
+                title="Scan to view online resume"
+              />
+              <div className="qr-meta">
+                <p className="qr-label">Scan for online copy</p>
+                <p className="qr-place">Place: Uluberia, Howrah</p>
+              </div>
             </div>
             <div className="sig-line">
               <p className="sig-name">{resume.name}</p>
