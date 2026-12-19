@@ -1,0 +1,7 @@
+services:
+  resume:
+    build: .
+    container_name: brishti-resume
+    restart: unless-stopped
+    ports:
+      - "8080:80"
